@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>ScoutEdge V14 — Sports Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="ScoutEdge accueil">
+        <span class="brand-mark">S</span><span>Scout<span class="brand-accent">Edge</span><small>V14 · SPORTS INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">ESPACE</div>
+      <button class="nav-link active" data-view="dashboard"><span>▦</span> Tableau de bord</button>
+      <button class="nav-link" data-view="matches"><span>◷</span> Matchs</button>
+      <button class="nav-link" data-view="analysis"><span>⌁</span> Analyses</button>
+      <button class="nav-link" data-view="leaderboard"><span>♜</span> Classement</button>
+      <div class="side-label">OUTILS</div>
+      <button class="nav-link" data-view="method"><span>ⓘ</span> Méthodologie</button>
+      <div class="sidebar-note"><strong>Mode démo</strong><p>Les rencontres et statistiques affichées sont des exemples fictifs pour tester l'interface.</p></div>
+      <div class="sidebar-foot">SCOUTEDGE V14<br><span>Une lecture du sport, pas un conseil financier.</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+        <div><div class="eyebrow">CENTRE DE PERFORMANCE</div><h1 id="pageTitle">Tableau de bord</h1></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="demo-label">DONNÉES DE DÉMONSTRATION</span><div class="avatar">SE</div></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome">
+          <div><p class="eyebrow">JEUDI · SAISON DE DÉMONSTRATION</p><h2>Le sport, <span>analysé autrement.</span></h2><p class="muted">Explore les rencontres, compare les tendances et teste tes connaissances sportives.</p></div>
+          <div class="welcome-icon">⌁</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">◷</span><span class="stat-label">Rencontres suivies</span><strong id="statMatches">12</strong><small>Exemples de démonstration</small></article>
+          <article class="stat-card"><span class="stat-icon green">↗</span><span class="stat-label">Analyses disponibles</span><strong id="statAnalyses">8</strong><small>Football, basket et baseball</small></article>
+          <article class="stat-card"><span class="stat-icon purple">◎</span><span class="stat-label">Précision du modèle</span><strong>—</strong><small>Pas de données réelles validées</small></article>
+          <article class="stat-card"><span class="stat-icon orange">✦</span><span class="stat-label">Mode</span><strong>Démo</strong><small>Sans mises ni cotes</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">À LA UNE</p><h2>Rencontres à analyser</h2></div><button class="text-button" data-goto="matches">Voir tous les matchs →</button></div>
+        <div class="match-grid" id="featuredMatches"></div>
+        <div class="bottom-grid">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">RÉPARTITION</p><h3>Sports suivis</h3></div></div><div class="sport-bars"><div><span>Football</span><b>50%</b><i><em style="width:50%"></em></i></div><div><span>Basketball</span><b>30%</b><i><em style="width:30%"></em></i></div><div><span>Baseball</span><b>20%</b><i><em style="width:20%"></em></i></div></div></article>
+          <article class="panel tip-panel"><span class="tip-icon">✦</span><p class="eyebrow">CONSEIL D'ANALYSE</p><h3>Regarde au-delà du dernier résultat.</h3><p class="muted">La forme récente, les absences, le calendrier et les confrontations directes donnent un contexte plus complet qu'une seule statistique.</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-matches">
+        <div class="page-intro"><p class="eyebrow">CENTRE DES RENCONTRES</p><h2>Explorer les matchs</h2><p class="muted">Filtre les rencontres de démonstration par sport et consulte leurs tendances.</p></div>
+        <div class="filters"><div class="filter-tabs" id="sportFilters"><button class="selected" data-sport="Tous">Tous</button><button data-sport="Football">Football</button><button data-sport="Basketball">Basketball</button><button data-sport="Baseball">Baseball</button></div><label class="search-box">⌕ <input id="matchSearch" type="search" placeholder="Rechercher une équipe…"></label></div>
+        <div class="match-grid" id="allMatches"></div>
+        <p class="empty-state" id="emptyState" hidden>Aucune rencontre ne correspond à ta recherche.</p>
+      </section>
+
+      <section class="view" id="view-analysis">
+        <div class="page-intro"><p class="eyebrow">LECTURE DES DONNÉES</p><h2>Analyses & tendances</h2><p class="muted">Des indicateurs pédagogiques pour apprendre à lire une rencontre.</p></div>
+        <div class="analysis-layout">
+          <article class="panel"><p class="eyebrow">GRILLE D'ANALYSE</p><h3>Les facteurs à comparer</h3><div class="factor-list"><div><span class="factor-number">01</span><div><b>Forme récente</b><p>Observe les performances des cinq dernières rencontres, en tenant compte du niveau des adversaires.</p></div></div><div><span class="factor-number">02</span><div><b>Avantage du terrain</b><p>Compare les résultats à domicile et à l'extérieur, sans supposer que cet avantage est systématique.</p></div></div><div><span class="factor-number">03</span><div><b>Disponibilité des joueurs</b><p>Les blessures, suspensions et rotations peuvent modifier l'équilibre d'une équipe.</p></div></div><div><span class="factor-number">04</span><div><b>Confrontations directes</b><p>Utilise-les comme contexte, pas comme garantie du prochain résultat.</p></div></div><div><span class="factor-number">05</span><div><b>Contexte du calendrier</b><p>Déplacements, récupération et enchaînement des matchs influencent parfois la performance.</p></div></div></div></article>
+          <article class="panel"><p class="eyebrow">EXEMPLE PÉDAGOGIQUE</p><h3>Indice comparatif fictif</h3><p class="muted small">Exemple illustratif uniquement — ce n'est pas une probabilité réelle.</p><div class="compare"><div class="compare-head"><b>Équipe A</b><strong>72 / 100</strong></div><div class="progress"><i style="width:72%"></i></div><div class="compare-head"><b>Équipe B</b><strong>64 / 100</strong></div><div class="progress purple-progress"><i style="width:64%"></i></div></div><div class="notice">Un indice synthétique dépend des données et de la méthode choisie. Il ne prédit pas avec certitude le résultat d'un match.</div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-leaderboard">
+        <div class="page-intro"><p class="eyebrow">DÉFI ENTRE SUPPORTERS</p><h2>Classement de pronostics gratuits</h2><p class="muted">Un classement fictif basé sur des points de jeu, sans argent ni récompense financière.</p></div>
+        <article class="panel table-panel"><table><thead><tr><th>Rang</th><th>Joueur démo</th><th>Points</th><th>Pronostics réussis</th></tr></thead><tbody><tr><td><span class="rank gold">1</span></td><td><b>Analyste 07</b></td><td>340</td><td>17 / 25</td></tr><tr><td><span class="rank silver">2</span></td><td><b>Fan de sport</b></td><td>305</td><td>15 / 25</td></tr><tr><td><span class="rank bronze">3</span></td><td><b>Scout Junior</b></td><td>280</td><td>14 / 25</td></tr><tr><td>4</td><td>Team Stats</td><td>245</td><td>12 / 25</td></tr><tr><td>5</td><td>Coach Data</td><td>220</td><td>11 / 25</td></tr></tbody></table><p class="muted small">Données fictives destinées à présenter l'interface.</p></article>
+      </section>
+
+      <section class="view" id="view-method">
+        <div class="page-intro"><p class="eyebrow">TRANSPARENCE</p><h2>À propos de ScoutEdge</h2><p class="muted">Comprendre ce que le site fait — et ce qu'il ne fait pas.</p></div>
+        <div class="method-grid"><article class="panel"><h3>Ce que propose ScoutEdge</h3><ul class="clean-list"><li>Centraliser des rencontres sportives.</li><li>Présenter des statistiques et tendances.</li><li>Comparer des équipes avec des critères lisibles.</li><li>Permettre un jeu de pronostics gratuit à points fictifs.</li></ul></article><article class="panel"><h3>Limites importantes</h3><ul class="clean-list"><li>Les données de cette version sont fictives.</li><li>Aucune connexion à une API sportive n'est configurée.</li><li>Les indices ne garantissent aucun résultat.</li><li>Le site ne propose ni paris, ni mises, ni cotes, ni lien vers un bookmaker.</li></ul></article></div>
+        <article class="notice large-notice"><b>Utilisation responsable</b><p>ScoutEdge V14 est un projet d'analyse et de culture sportive. Il est conçu pour apprendre à comparer des statistiques et jouer gratuitement, sans argent réel.</p></article>
+      </section>
+      <footer>© 2026 ScoutEdge V14 <span>SPORTS ANALYTICS · VERSION DE DÉMONSTRATION</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Fermer">×</button><p class="eyebrow">FICHE RENCONTRE</p><h2 id="modalTitle"></h2><div id="modalBody"></div></section></div>
+  <script src="app.js"></script>
+</body>
+</html>
